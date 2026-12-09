@@ -1,12 +1,22 @@
 node_modules
 dist
 .DS_Store
+Thumbs.db
 *.local
 .env
 .env.*
 coverage
 *.tsbuildinfo
 .superpowers
+
+# Logs
+*.log
+logs/
+
+# Editor
+.vscode/
+.idea/
+*.swp
 
 # Python
 __pycache__/
@@ -48,3 +58,6 @@ baselines/
 
 # Docker
 .docker/
+
+# Cache
+.cache/

@@ -50,12 +50,33 @@ await expect(page.locator('[data-testid="product-name"]')).toContainText('Keyboa
 
 A small React e-commerce app with four pages: product list with search, product detail, shopping cart with quantity controls, and checkout with form validation. Static data, no external API calls.
 
+## Requirements
+
+- Node.js 20 and npm. CI uses Node 20. Install with `npm ci`, which
+  follows `package-lock.json`.
+- Python 3.9 or later for the engine in `python/`.
+  `python/setup.py` requires Python 3.9 or later, CI tests Python
+  3.10, 3.11, and 3.12, and the Dockerfile builds on
+  `python:3.12-slim-bookworm`.
+- Python packages, from `python/requirements.txt`:
+  beautifulsoup4 4.12.0 or later, requests 2.31.0 or later,
+  jinja2 3.1.0 or later, lxml 5.0.0 or later. Test extras:
+  pytest 7.0.0 or later, pytest-cov 4.0.0 or later.
+- Frontend packages, from `package.json`: React and React DOM 18.3.1,
+  Monaco Editor (`@monaco-editor/react`) 4.6.0, React Router
+  (`react-router-dom`) 6.26.2, html2canvas 1.4.1, Vite 5.4.8,
+  TypeScript 5.5.3, Tailwind CSS 3.4.12, Vitest 2.1.1.
+- Docker is optional. The Dockerfile installs Chromium and
+  chromium-driver plus their system libraries, which the Python engine
+  needs for headless browser operations; outside Docker those system
+  packages must be installed separately.
+
 ## Getting started
 
 ```bash
 git clone https://github.com/kishanborad/test-runner-playground.git
 cd test-runner-playground
-npm install
+npm ci
 npm run dev
 ```
 
